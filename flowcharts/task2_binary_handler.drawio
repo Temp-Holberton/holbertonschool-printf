@@ -1,0 +1,106 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T10:31:00.000Z" agent="Gemini" version="24.7.17">
+  <diagram id="task2-binary" name="Task 2 - print_binary &amp; print_binary_digits">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title_t2" value="Task 2 Handlers: print_binary(va_list args) &amp; print_binary_digits(unsigned int num) — ISO 5807 Flowchart" style="text;html=1;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="80" y="15" width="1000" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT: print_binary -->
+        <mxCell id="pb_start" value="Start&#xa;print_binary(args)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="75" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pb_extract" value="num = va_arg(args, unsigned int)&#xa;count = 0" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="105" y="165" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pb_call" value="count = print_binary_digits(num)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="105" y="255" width="240" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pb_end" value="Return count" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="145" y="350" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="be1" edge="1" parent="1" source="pb_start" target="pb_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be2" edge="1" parent="1" source="pb_extract" target="pb_call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="be3" edge="1" parent="1" source="pb_call" target="pb_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div_t2" style="dashed=1;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="65" as="sourcePoint" />
+            <mxPoint x="460" y="750" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RIGHT: print_binary_digits -->
+        <mxCell id="pbd_start" value="Start&#xa;print_binary_digits(num)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="75" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_init" value="count = 0" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="650" y="160" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_dec" value="num / 2 &gt; 0?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="640" y="240" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_rec" value="count += print_binary_digits(num / 2)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="250" width="245" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_write" value="bit = (char)((num % 2) + '0')&#xa;write(1, &amp;bit, 1)&#xa;count += 1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="610" y="360" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_end" value="Return count" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="645" y="470" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pbd_note" value="Example: num = 98 (0b1100010)&#xa;• Divides by 2 down to 1 (MSB), then unwinds&#xa;• Prints '1','1','0','0','0','1','0' (returns 7)&#xa;• If num = 0: num / 2 == 0, prints '0' (returns 1)" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="580" y="560" width="300" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bde1" edge="1" parent="1" source="pbd_start" target="pbd_init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bde2" edge="1" parent="1" source="pbd_init" target="pbd_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bde3" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="pbd_dec" target="pbd_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bde4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="pbd_rec" target="pbd_write">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="982" y="340" />
+              <mxPoint x="725" y="340" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="bde5" value="No" style="fontStyle=1;" edge="1" parent="1" source="pbd_dec" target="pbd_write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bde6" edge="1" parent="1" source="pbd_write" target="pbd_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bde7" style="dashed=1;endArrow=none;" edge="1" parent="1" source="pbd_end" target="pbd_note">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

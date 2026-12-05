@@ -1,0 +1,138 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T09:45:00.000Z" agent="Gemini" version="24.7.17">
+  <diagram id="task1-ints" name="Task 1 - print_int &amp; print_unsigned_digits">
+    <mxGraphModel dx="1100" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title2" value="Task 1 Handlers: print_int(va_list args) &amp; print_unsigned_digits(unsigned int num) — ISO 5807 Flowchart" style="text;html=1;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="90" y="15" width="980" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT: print_int -->
+        <mxCell id="pi_start" value="Start&#xa;print_int(args)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="150" y="70" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pi_extract" value="n = va_arg(args, int)&#xa;count = 0" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="140" y="155" width="200" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pi_dec_neg" value="n &lt; 0?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="155" y="240" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Yes: negative -->
+        <mxCell id="pi_neg_write" value="write(1, &quot;-&quot;, 1)&#xa;count += 1&#xa;mag = (unsigned int)(-(n + 1)) + 1u" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="25" y="355" width="250" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- No: non-negative -->
+        <mxCell id="pi_pos_mag" value="mag = (unsigned int)n" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="305" y="362" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Call print_unsigned_digits -->
+        <mxCell id="pi_call_digits" value="count += print_unsigned_digits(mag)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="115" y="465" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pi_end" value="Return count" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="160" y="560" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Note on INT_MIN -->
+        <mxCell id="pi_note" value="Why -(n + 1) + 1u?&#xa;Negating INT_MIN (-2147483648) directly&#xa;in signed int overflows. Adding 1 first&#xa;keeps it in range before casting to&#xa;unsigned int mag (2147483648u)." style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="60" y="645" width="310" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ie1" edge="1" parent="1" source="pi_start" target="pi_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie2" edge="1" parent="1" source="pi_extract" target="pi_dec_neg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie3" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="pi_dec_neg" target="pi_neg_write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie4" value="No" style="fontStyle=1;" edge="1" parent="1" source="pi_dec_neg" target="pi_pos_mag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie5" edge="1" parent="1" source="pi_neg_write" target="pi_call_digits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie6" edge="1" parent="1" source="pi_pos_mag" target="pi_call_digits">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie7" edge="1" parent="1" source="pi_call_digits" target="pi_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie8" style="dashed=1;endArrow=none;" edge="1" parent="1" source="pi_neg_write" target="pi_note">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="45" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div_line2" style="dashed=1;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="530" y="65" as="sourcePoint" />
+            <mxPoint x="530" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RIGHT: print_unsigned_digits -->
+        <mxCell id="pu_start" value="Start&#xa;print_unsigned_digits(num)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="70" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pu_init" value="count = 0" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="710" y="155" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pu_dec_rec" value="num / 10 &gt; 0?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="700" y="235" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pu_rec_call" value="count += print_unsigned_digits(num / 10)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="895" y="245" width="235" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pu_digit" value="digit = (char)((num % 10) + '0')&#xa;write(1, &amp;digit, 1)&#xa;count += 1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="670" y="355" width="230" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pu_end" value="Return count" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="705" y="465" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ue1" edge="1" parent="1" source="pu_start" target="pu_init">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue2" edge="1" parent="1" source="pu_init" target="pu_dec_rec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue3" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="pu_dec_rec" target="pu_rec_call">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="pu_rec_call" target="pu_digit">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1012" y="335" />
+              <mxPoint x="785" y="335" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ue5" value="No" style="fontStyle=1;" edge="1" parent="1" source="pu_dec_rec" target="pu_digit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue6" edge="1" parent="1" source="pu_digit" target="pu_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

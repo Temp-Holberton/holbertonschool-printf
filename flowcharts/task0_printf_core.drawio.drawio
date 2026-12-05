@@ -1,0 +1,136 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T09:45:00.000Z" agent="Gemini" version="24.7.17">
+  <diagram id="task0-core" name="Task 0 - _printf &amp; handle_specifier">
+    <mxGraphModel dx="1100" dy="850" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title0" value="_printf(const char *format, ...) &amp; handle_specifier(char spec, va_list args) — ISO 5807 Flowchart" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="15" width="880" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- Start -->
+        <mxCell id="start" value="Start&#xa;_printf(format, ...)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="60" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: format == NULL -->
+        <mxCell id="dec_fmt_null" value="format == NULL?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="145" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Return -1 on NULL format -->
+        <mxCell id="ret_err_null" value="Return -1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="157" width="140" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Init va_list and variables -->
+        <mxCell id="init_vars" value="i = 0&#xa;total_printed = 0&#xa;va_start(args, format)" style="rounded=0;whiteSpace=2;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="330" y="255" width="200" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Loop Decision: format[i] != '\0' -->
+        <mxCell id="dec_loop" value="format[i] != '\0'?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="355" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- End loop: va_end & Return total_printed -->
+        <mxCell id="end_normal" value="va_end(args)&#xa;Return total_printed" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="367" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: format[i] == '%' -->
+        <mxCell id="dec_pct" value="format[i] == '%'?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="470" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- No branch: write literal char -->
+        <mxCell id="write_lit" value="write(1, &amp;format[i], 1)&#xa;total_printed += 1&#xa;i++" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="70" y="475" width="210" height="70" as="geometry" />
+        </mxCell>
+
+        <!-- Yes branch: i++ (advance to specifier) -->
+        <mxCell id="inc_spec" value="i++&#xa;spec = format[i]" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="350" y="585" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Decision: spec == '\0' (trailing '%') -->
+        <mxCell id="dec_trailing" value="spec == '\0'?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="345" y="670" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- Trailing % error -->
+        <mxCell id="ret_err_pct" value="va_end(args)&#xa;Return -1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="682" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Predefined Process: handle_specifier -->
+        <mxCell id="call_handler" value="written = handle_specifier(spec, args)&#xa;total_printed += written&#xa;i++" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="305" y="790" width="250" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- Annotation for handle_specifier -->
+        <mxCell id="note_dispatch" value="handle_specifier(spec, args):&#xa;• 'c' → print_char(args)&#xa;• 's' → print_string(args)&#xa;• '%' → write(1, &quot;%&quot;, 1)&#xa;• 'd' / 'i' → print_int(args)&#xa;• other → write '%' + spec (written = 2)" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="775" width="270" height="105" as="geometry" />
+        </mxCell>
+
+        <!-- Connectors -->
+        <mxCell id="e1" edge="1" parent="1" source="start" target="dec_fmt_null">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="dec_fmt_null" target="ret_err_null">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="No" style="fontStyle=1;" edge="1" parent="1" source="dec_fmt_null" target="init_vars">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="init_vars" target="dec_loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="No" style="fontStyle=1;" edge="1" parent="1" source="dec_loop" target="end_normal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="dec_loop" target="dec_pct">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="No" style="fontStyle=1;" edge="1" parent="1" source="dec_pct" target="write_lit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="dec_pct" target="inc_spec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="inc_spec" target="dec_trailing">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="dec_trailing" target="ret_err_pct">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="No" style="fontStyle=1;" edge="1" parent="1" source="dec_trailing" target="call_handler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Loop back from write_lit -->
+        <mxCell id="e12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="write_lit" target="dec_loop">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="175" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Loop back from call_handler -->
+        <mxCell id="e13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="call_handler" target="dec_loop">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="822" />
+              <mxPoint x="40" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <!-- Dashed link to note -->
+        <mxCell id="e14" style="dashed=1;endArrow=none;" edge="1" parent="1" source="call_handler" target="note_dispatch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

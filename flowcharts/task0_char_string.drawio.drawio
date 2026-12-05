@@ -1,0 +1,121 @@
+<mxfile host="app.diagrams.net" modified="2026-12-05T09:45:00.000Z" agent="Gemini" version="24.7.17">
+  <diagram id="task0-handlers" name="Task 0 - print_char &amp; print_string">
+    <mxGraphModel dx="1100" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title1" value="Task 0 Handlers: print_char(va_list args) &amp; print_string(va_list args) — ISO 5807 Flowchart" style="text;html=1;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="15" width="900" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- LEFT: print_char -->
+        <mxCell id="pc_start" value="Start&#xa;print_char(args)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="75" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc_extract" value="c = (char)va_arg(args, int)" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="105" y="165" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc_write" value="write(1, &amp;c, 1)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="115" y="255" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pc_end" value="Return 1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="130" y="345" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pe1" edge="1" parent="1" source="pc_start" target="pc_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe2" edge="1" parent="1" source="pc_extract" target="pc_write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe3" edge="1" parent="1" source="pc_write" target="pc_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Divider -->
+        <mxCell id="div_line" style="dashed=1;strokeColor=#999999;strokeWidth=2;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="65" as="sourcePoint" />
+            <mxPoint x="430" y="780" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- RIGHT: print_string -->
+        <mxCell id="ps_start" value="Start&#xa;print_string(args)" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="75" width="180" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_extract" value="str = va_arg(args, char *)&#xa;len = 0" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="605" y="160" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_dec_null" value="str == NULL?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="625" y="245" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_set_null" value="str = &quot;(null)&quot;" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="860" y="257" width="150" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_dec_len" value="str[len] != '\0'?" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="625" y="365" width="170" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_inc_len" value="len++" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="865" y="380" width="130" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_write" value="write(1, str, len)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="615" y="485" width="190" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ps_end" value="Return len" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="630" y="575" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="se1" edge="1" parent="1" source="ps_start" target="ps_extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se2" edge="1" parent="1" source="ps_extract" target="ps_dec_null">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se3" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="ps_dec_null" target="ps_set_null">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="ps_set_null" target="ps_dec_len">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935" y="345" />
+              <mxPoint x="710" y="345" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se5" value="No" style="fontStyle=1;" edge="1" parent="1" source="ps_dec_null" target="ps_dec_len">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se6" value="Yes" style="fontStyle=1;" edge="1" parent="1" source="ps_dec_len" target="ps_inc_len">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;" edge="1" parent="1" source="ps_inc_len" target="ps_dec_len">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="455" />
+              <mxPoint x="750" y="455" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="se8" value="No" style="fontStyle=1;" edge="1" parent="1" source="ps_dec_len" target="ps_write">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="se9" edge="1" parent="1" source="ps_write" target="ps_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
