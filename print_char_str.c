@@ -10,13 +10,8 @@ int print_char(va_list args)
 {
 	char c;
 
-	c = 0;
-
-	/* TODO: extract char from args via va_arg(args, int) and write to stdout */
-	(void)args;
-	(void)c;
-
-	return (0);
+	c = (char)va_arg(args, int);
+	return ((int)write(1, &c, 1));
 }
 
 /**
@@ -30,14 +25,13 @@ int print_string(va_list args)
 	char *str;
 	int len;
 
-	str = NULL;
+	str = va_arg(args, char *);
+	if (str == NULL)
+		str = "(null)";
+
 	len = 0;
+	while (str[len] != '\0')
+		len++;
 
-	/* TODO: extract string from args, handle NULL string safely,
-	 * compute length, write to stdout, and return byte count
-	 */
-	(void)args;
-	(void)str;
-
-	return (len);
+	return ((int)write(1, str, (size_t)len));
 }

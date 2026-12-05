@@ -1,7 +1,7 @@
 #include "main.h"
 
 /**
- * print_unsigned_digits - recursively or iteratively writes base-10 digits
+ * print_unsigned_digits - recursively writes base-10 digits
  * @num: non-negative magnitude to print in decimal
  *
  * Return: number of digit characters written
@@ -9,12 +9,14 @@
 int print_unsigned_digits(unsigned int num)
 {
 	int count;
+	char digit;
 
 	count = 0;
+	if (num / 10u > 0u)
+		count += print_unsigned_digits(num / 10u);
 
-	/* TODO: print digits of num in base 10 using write and return count */
-	(void)num;
-
+	digit = (char)((num % 10u) + '0');
+	count += (int)write(1, &digit, 1);
 	return (count);
 }
 
@@ -29,18 +31,22 @@ int print_int(va_list args)
 	int n;
 	unsigned int mag;
 	int count;
+	char minus;
 
-	n = 0;
-	mag = 0;
+	n = va_arg(args, int);
 	count = 0;
 
-	/* TODO: extract int from args, handle negative values (including INT_MIN)
-	 * safely via unsigned int magnitude, write '-' if negative, call
-	 * print_unsigned_digits(mag), and return total count
-	 */
-	(void)args;
-	(void)n;
-	(void)mag;
+	if (n < 0)
+	{
+		minus = '-';
+		count += (int)write(1, &minus, 1);
+		mag = (unsigned int)(-(n + 1)) + 1u;
+	}
+	else
+	{
+		mag = (unsigned int)n;
+	}
 
+	count += print_unsigned_digits(mag);
 	return (count);
 }
