@@ -3,7 +3,7 @@
 #include "../main.h"
 
 /**
- * main - test harness comparing _printf against printf
+ * main - test harness comparing _printf against printf across tasks 0-3
  *
  * Return: Always 0
  */
@@ -35,8 +35,11 @@ int main(void)
 	r2 = printf("Ints:[%d, %i, %d, %i]\n", 0, -762534, INT_MAX, INT_MIN);
 	printf("ret: _printf=%d printf=%d\n", r1, r2);
 
-	r1 = _printf("Large ui:[%d]\n", ui);
-	r2 = printf("Large ui:[%d]\n", ui);
+	r1 = _printf("Bin:[%b]\n", 98);
+	printf("bin ret: _printf=%d\n", r1);
+
+	r1 = _printf("Unsigned:[%u] Oct:[%o] Hex:[%x, %X]\n", ui, ui, ui, ui);
+	r2 = printf("Unsigned:[%u] Oct:[%o] Hex:[%x, %X]\n", ui, ui, ui, ui);
 	printf("ret: _printf=%d printf=%d\n", r1, r2);
 
 	return (0);
