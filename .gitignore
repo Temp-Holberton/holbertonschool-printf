@@ -3,3 +3,4 @@
 a.out
 tests/*.out
 tests/test_printf
+temp/
