@@ -1,6 +1,6 @@
 # `holbertonschool-printf` — Custom `_printf` Implementation in C
 
-A team implementation of the standard C library `printf` function (`_printf`), written in **GNU89** and compliant with the **Betty** coding and documentation standards. This repository serves as both the project codebase and a step-by-step collaboration guide for our two-person team.
+A custom implementation of the standard C library `printf` function (`_printf`), written in **GNU89** and compliant with the **Betty** coding and documentation standards. This repository contains the full solo codebase, ISO 5807 flowcharts, test plan, and an AI-assisted code review audit.
 
 ---
 
@@ -14,8 +14,8 @@ A team implementation of the standard C library `printf` function (`_printf`), w
    - [Task 1: Signed Decimal & Integer Specifiers (`%d`, `%i`)](#task-1-signed-decimal--integer-specifiers-d-i)
    - [Task 2: Custom Binary Specifier (`%b`)](#task-2-custom-binary-specifier-b)
    - [Task 3: Unsigned, Octal & Hexadecimal Specifiers (`%u`, `%o`, `%x`, `%X`)](#task-3-unsigned-octal--hexadecimal-specifiers-u-o-x-x)
-5. [Shared Test Plan (`tests/main.c`)](#5-shared-test-plan-testsmainc)
-6. [Two-Person Team Workflow & Branching Guide](#6-two-person-team-workflow--branching-guide)
+5. [Test Plan (`tests/main.c`)](#5-test-plan-testsmainc)
+6. [AI-Assisted Code Review & Reflective Report](#6-ai-assisted-code-review--reflective-report)
 
 ---
 
@@ -33,7 +33,8 @@ A team implementation of the standard C library `printf` function (`_printf`), w
 
 ```text
 holbertonschool-printf/
-├── README.md                              # Project documentation, flowcharts, test plan & team guide
+├── README.md                              # Project documentation, flowcharts, test plan & report index
+├── AI_CODE_REVIEW.md                      # AI-assisted code review audit, critique & reflective blog post
 ├── main.h                                 # Include-guarded header with all function prototypes
 ├── _printf.c                              # _printf() parser loop & handle_specifier() dispatcher
 ├── print_char_str.c                       # Task 0 handlers: print_char(), print_string()
@@ -41,7 +42,7 @@ holbertonschool-printf/
 ├── print_binary.c                         # Task 2 handlers: print_binary(), print_binary_digits()
 ├── print_bases.c                          # Task 3 handlers: print_unsigned/octal/hex_lower/hex_upper/base_digits
 ├── tests/
-│   └── main.c                             # Shared test harness comparing _printf against printf
+│   └── main.c                             # Test harness comparing _printf against printf
 └── flowcharts/
     ├── task0_printf_core.drawio           # Editable draw.io source for _printf & handle_specifier
     ├── task0_printf_core.svg              # Embedded flowchart for _printf & handle_specifier
@@ -59,7 +60,7 @@ holbertonschool-printf/
 
 ## 3. Compilation & Running Tests
 
-### Compile & Run the Shared Test Suite
+### Compile & Run the Test Suite
 ```bash
 gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c tests/main.c -o tests/test_printf
 ./tests/test_printf
@@ -162,9 +163,9 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 ---
 
-## 5. Shared Test Plan (`tests/main.c`)
+## 5. Test Plan (`tests/main.c`)
 
-Before merging any branch into `main`, both teammates must compile and run `tests/main.c` and verify that output and return counts match standard `printf`:
+Compile and run `tests/main.c` to verify that `_printf` output and return counts match standard `printf`:
 
 | Category | Test Case | Expected Output | Expected Return Count |
 | :--- | :--- | :--- | :--- |
@@ -178,39 +179,6 @@ Before merging any branch into `main`, both teammates must compile and run `test
 
 ---
 
-## 6. Two-Person Team Workflow & Branching Guide
+## 6. AI-Assisted Code Review & Reflective Report
 
-### 6.1 Division of Work (Team of Two)
-
-* **Teammate 1 (Lead / Architecture & Review):**
-  * Owns `main.h`, `README.md`, `flowcharts/`, `tests/main.c`, and `_printf.c` (`_printf` & `handle_specifier`).
-  * Reviews pull requests, checks Betty compliance (`betty-style.pl` / `betty-doc.pl`), and merges verified feature branches into `main`.
-* **Teammate 2 (Specifier Handlers):**
-  * Implements the modular specifier handlers step by step on dedicated branches:
-    1. `feat/task0-char-str` → `print_char` and `print_string` in `print_char_str.c`
-    2. `feat/task1-int` → `print_int` and `print_unsigned_digits` in `print_int.c`
-    3. `feat/task2-binary` → `print_binary` and `print_binary_digits` in `print_binary.c`
-    4. `feat/task3-bases` → `print_unsigned`, `print_octal`, `print_hex_lower`, `print_hex_upper`, and `print_base_digits` in `print_bases.c`
-
-### 6.2 Git Commands for Creating & Working on Branches
-
-1. **Sync `main` and create a feature branch:**
-   ```bash
-   git checkout main
-   git pull origin main
-   git checkout -b feat/task0-char-str
-   ```
-2. **Compile, test, and run Betty before committing:**
-   ```bash
-   gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c tests/main.c -o tests/test_printf
-   ./tests/test_printf
-   rm -f tests/test_printf
-   betty *.c main.h
-   ```
-3. **Commit and push the branch to GitHub:**
-   ```bash
-   git add print_char_str.c
-   git commit -m "feat(task0): implement print_char and print_string"
-   git push -u origin feat/task0-char-str
-   ```
-4. **Open a Pull Request on GitHub → Review → Merge into `main`**, then repeat from step 1 for `feat/task1-int`, `feat/task2-binary`, and `feat/task3-bases`.
+* **Report File:** [`AI_CODE_REVIEW.md`](AI_CODE_REVIEW.md) — Read-only architectural and memory-management audit of `_printf`, preserving the exact review prompt, synthesized AI feedback, critical evaluation, and embedded ISO 5807 flowcharts.
