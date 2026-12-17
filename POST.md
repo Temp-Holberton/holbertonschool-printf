@@ -27,10 +27,10 @@ Architecturally, the codebase separates format parsing and dispatch from specifi
 
 The control flow of the core parser and dispatcher—and how it delegates to the specifier handlers—is captured in the project's ISO 5807 flowcharts:
 
-![_printf and handle_specifier ISO 5807 Flowchart](flowcharts/task0_printf_core.svg)
+![_printf and handle_specifier ISO 5807 Flowchart](flowcharts/task0_printf_core.png)
 *Figure 1: Control flow of `_printf` and `handle_specifier` in `_printf.c`, showing `NULL` format validation, `va_list` lifetime boundaries, trailing `'%'` handling, and specifier dispatch.*
 
-![print_char and print_string ISO 5807 Flowchart](flowcharts/task0_char_string.svg)
+![print_char and print_string ISO 5807 Flowchart](flowcharts/task0_char_string.png)
 *Figure 2: Control flow of `print_char` and `print_string` in `print_char_str.c`, illustrating synchronous stack/static pointer usage during `write(1, ...)`.*
 
 ---
@@ -45,13 +45,13 @@ Why examine memory management in a `printf` implementation that does not even ca
 2. **Pointer Ownership & Storage Duration:** Handlers mix caller-owned pointers (`char *str` in `%s`), static read-only literals (`"(null)"` and `"0123456789abcdef"` in `.rodata`), and short-lived automatic stack variables (`buf[2]`, `digit`, `bit`, `ch`).
 3. **Stack Frame Discipline vs. Heap Scratch Buffers:** Numeric conversions (`print_unsigned_digits`, `print_binary_digits`, `print_base_digits`) trade heap allocation for bounded recursion on the call stack:
 
-![print_int and print_unsigned_digits ISO 5807 Flowchart](flowcharts/task1_int_handlers.svg)
+![print_int and print_unsigned_digits ISO 5807 Flowchart](flowcharts/task1_int_handlers.png)
 *Figure 3: `print_int` and `print_unsigned_digits` (`print_int.c`), demonstrating `INT_MIN`-safe magnitude conversion and recursive digit emission without heap buffers.*
 
-![print_binary and print_binary_digits ISO 5807 Flowchart](flowcharts/task2_binary_handler.svg)
+![print_binary and print_binary_digits ISO 5807 Flowchart](flowcharts/task2_binary_handler.png)
 *Figure 4: `print_binary` and `print_binary_digits` (`print_binary.c`), bounded to at most 32 recursive frames for a 32-bit `unsigned int`.*
 
-![Task 3 Base Conversion Handlers ISO 5807 Flowchart](flowcharts/task3_base_handlers.svg)
+![Task 3 Base Conversion Handlers ISO 5807 Flowchart](flowcharts/task3_base_handlers.png)
 *Figure 5: Base 8, 10, and 16 handlers (`print_bases.c`), consolidating five functions within the file limit and indexing static digit tables.*
 
 ---
