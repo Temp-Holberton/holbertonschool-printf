@@ -21,11 +21,11 @@ A custom implementation of the standard C library `printf` function (`_printf`),
 
 ## 1. Project Requirements & Constraints
 
-* **Target Environment:** Ubuntu 20.04 LTS, compiled with `gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c`
-* **Coding Style:** Strict **Betty** style (`betty-style.pl` and `betty-doc.pl`), max **5 functions per `.c` file**, **no global variables**, and every file ends with a newline.
-* **Header File:** All prototypes are declared in the include-guarded `main.h` header.
-* **Authorized Functions & Macros Only:** `write`, `malloc`, `free`, `va_start`, `va_end`, `va_copy`, `va_arg`.
-* **Root Directory Rule:** Never place a `.c` file containing a `main()` function in the repository root; keep all test drivers inside `tests/`.
+- **Target Environment:** Ubuntu 20.04 LTS, compiled with `gcc -Wall -Werror -Wextra -pedantic -std=gnu89 -Wno-format *.c`
+- **Coding Style:** Strict **Betty** style (`betty-style.pl` and `betty-doc.pl`), max **5 functions per `.c` file**, **no global variables**, and every file ends with a newline.
+- **Header File:** All prototypes are declared in the include-guarded `main.h` header.
+- **Authorized Functions & Macros Only:** `write`, `malloc`, `free`, `va_start`, `va_end`, `va_copy`, `va_arg`.
+- **Root Directory Rule:** Never place a `.c` file containing a `main()` function in the repository root; keep all test drivers inside `tests/`.
 
 ---
 
@@ -34,26 +34,29 @@ A custom implementation of the standard C library `printf` function (`_printf`),
 ```text
 holbertonschool-printf/
 ├── README.md                              # Project documentation, flowcharts, test plan & report index
-├── AI_CODE_REVIEW.md                      # AI-assisted code review audit, critique & reflective blog post
+├── POST.md                                # AI-assisted code review audit, critique & reflective blog post
 ├── main.h                                 # Include-guarded header with all function prototypes
 ├── _printf.c                              # _printf() parser loop & handle_specifier() dispatcher
 ├── print_char_str.c                       # Task 0 handlers: print_char(), print_string()
 ├── print_int.c                            # Task 1 handlers: print_int(), print_unsigned_digits()
 ├── print_binary.c                         # Task 2 handlers: print_binary(), print_binary_digits()
 ├── print_bases.c                          # Task 3 handlers: print_unsigned/octal/hex_lower/hex_upper/base_digits
+├── assets/
+│   ├── table1.png                         # Architecture overview table image for POST.md
+│   └── table2.png                         # Classification of AI findings table image for POST.md
 ├── tests/
 │   └── main.c                             # Test harness comparing _printf against printf
 └── flowcharts/
     ├── task0_printf_core.drawio           # Editable draw.io source for _printf & handle_specifier
-    ├── task0_printf_core.svg              # Embedded flowchart for _printf & handle_specifier
+    ├── task0_printf_core.png              # Embedded flowchart PNG for _printf & handle_specifier
     ├── task0_char_string.drawio           # Editable draw.io source for print_char & print_string
-    ├── task0_char_string.svg              # Embedded flowchart for print_char & print_string
+    ├── task0_char_string.png              # Embedded flowchart PNG for print_char & print_string
     ├── task1_int_handlers.drawio          # Editable draw.io source for print_int & print_unsigned_digits
-    ├── task1_int_handlers.svg             # Embedded flowchart for print_int & print_unsigned_digits
+    ├── task1_int_handlers.png             # Embedded flowchart PNG for print_int & print_unsigned_digits
     ├── task2_binary_handler.drawio        # Editable draw.io source for print_binary & print_binary_digits
-    ├── task2_binary_handler.svg           # Embedded flowchart for print_binary & print_binary_digits
+    ├── task2_binary_handler.png           # Embedded flowchart PNG for print_binary & print_binary_digits
     ├── task3_base_handlers.drawio         # Editable draw.io source for base 8/10/16 handlers
-    └── task3_base_handlers.svg            # Embedded flowchart for base 8/10/16 handlers
+    └── task3_base_handlers.png            # Embedded flowchart PNG for base 8/10/16 handlers
 ```
 
 ---
@@ -82,13 +85,13 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 ### Task 0: Core Parser & Character/String Specifiers (`%c`, `%s`, `%%`)
 
-* **Prototype:** `int _printf(const char *format, ...);`
-* **Files:** `_printf.c`, `print_char_str.c`
-* **Behavior:**
-  * Returns `-1` if `format == NULL` or if a lone trailing `'%'` appears at the end of `format`.
-  * Writes literal characters directly via `write(1, &format[i], 1)`.
-  * Dispatches `%c` (`print_char`), `%s` (`print_string`, printing `"(null)"` when `str == NULL`), and `%%` (writes a single `'%'`).
-  * Prints `'%'` followed by `spec` (2 characters) for unrecognized specifiers.
+- **Prototype:** `int _printf(const char *format, ...);`
+- **Files:** `_printf.c`, `print_char_str.c`
+- **Behavior:**
+  - Returns `-1` if `format == NULL` or if a lone trailing `'%'` appears at the end of `format`.
+  - Writes literal characters directly via `write(1, &format[i], 1)`.
+  - Dispatches `%c` (`print_char`), `%s` (`print_string`, printing `"(null)"` when `str == NULL`), and `%%` (writes a single `'%'`).
+  - Prints `'%'` followed by `spec` (2 characters) for unrecognized specifiers.
 
 | File | Function | Key Variables | Role |
 | :--- | :--- | :--- | :--- |
@@ -99,19 +102,19 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 #### Flowcharts — Task 0 (`_printf`, `handle_specifier`, `print_char`, `print_string`)
 
-![_printf and handle_specifier Flowchart](flowcharts/task0_printf_core.svg)
+![_printf and handle_specifier Flowchart](flowcharts/task0_printf_core.png)
 
-![print_char and print_string Flowchart](flowcharts/task0_char_string.svg)
+![print_char and print_string Flowchart](flowcharts/task0_char_string.png)
 
 ---
 
 ### Task 1: Signed Decimal & Integer Specifiers (`%d`, `%i`)
 
-* **Specifiers:** `d`, `i`
-* **File:** `print_int.c`
-* **Behavior:**
-  * Extracts a signed `int` via `va_arg(args, int)`.
-  * Handles negative values safely—including `INT_MIN` (`-2147483648`)—by writing `'-'` and computing `mag = (unsigned int)(-(n + 1)) + 1u` so signed negation never overflows.
+- **Specifiers:** `d`, `i`
+- **File:** `print_int.c`
+- **Behavior:**
+  - Extracts a signed `int` via `va_arg(args, int)`.
+  - Handles negative values safely—including `INT_MIN` (`-2147483648`)—by writing `'-'` and computing `mag = (unsigned int)(-(n + 1)) + 1u` so signed negation never overflows.
 
 | File | Function | Key Variables | Role |
 | :--- | :--- | :--- | :--- |
@@ -120,16 +123,16 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 #### Flowchart — Task 1 (`print_int` & `print_unsigned_digits`)
 
-![print_int and print_unsigned_digits Flowchart](flowcharts/task1_int_handlers.svg)
+![print_int and print_unsigned_digits Flowchart](flowcharts/task1_int_handlers.png)
 
 ---
 
 ### Task 2: Custom Binary Specifier (`%b`)
 
-* **Specifier:** `b` (converts an `unsigned int` argument to binary)
-* **File:** `print_binary.c`
-* **Behavior:**
-  * Extracts `unsigned int num` via `va_arg(args, unsigned int)` and prints its base-2 representation without leading zeros (printing `'0'` when `num == 0`).
+- **Specifier:** `b` (converts an `unsigned int` argument to binary)
+- **File:** `print_binary.c`
+- **Behavior:**
+  - Extracts `unsigned int num` via `va_arg(args, unsigned int)` and prints its base-2 representation without leading zeros (printing `'0'` when `num == 0`).
 
 | File | Function | Key Variables | Role |
 | :--- | :--- | :--- | :--- |
@@ -138,16 +141,16 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 #### Flowchart — Task 2 (`print_binary` & `print_binary_digits`)
 
-![print_binary and print_binary_digits Flowchart](flowcharts/task2_binary_handler.svg)
+![print_binary and print_binary_digits Flowchart](flowcharts/task2_binary_handler.png)
 
 ---
 
 ### Task 3: Unsigned, Octal & Hexadecimal Specifiers (`%u`, `%o`, `%x`, `%X`)
 
-* **Specifiers:** `u` (base 10), `o` (base 8), `x` (base 16 lowercase), `X` (base 16 uppercase)
-* **File:** `print_bases.c` (contains 5 functions total, respecting the 5-functions-per-file rule)
-* **Behavior:**
-  * Each wrapper extracts `unsigned int num` and delegates formatting to `print_base_digits(num, base, uppercase)`.
+- **Specifiers:** `u` (base 10), `o` (base 8), `x` (base 16 lowercase), `X` (base 16 uppercase)
+- **File:** `print_bases.c` (contains 5 functions total, respecting the 5-functions-per-file rule)
+- **Behavior:**
+  - Each wrapper extracts `unsigned int num` and delegates formatting to `print_base_digits(num, base, uppercase)`.
 
 | File | Function | Key Variables | Role |
 | :--- | :--- | :--- | :--- |
@@ -159,7 +162,7 @@ Every function and variable name below matches `main.h`, the `.c` source files, 
 
 #### Flowchart — Task 3 (`print_unsigned`, `print_octal`, `print_hex_lower`, `print_hex_upper`, `print_base_digits`)
 
-![Task 3 Base Handlers Flowchart](flowcharts/task3_base_handlers.svg)
+![Task 3 Base Handlers Flowchart](flowcharts/task3_base_handlers.png)
 
 ---
 
@@ -181,4 +184,4 @@ Compile and run `tests/main.c` to verify that `_printf` output and return counts
 
 ## 6. AI-Assisted Code Review & Reflective Report
 
-* **Report File:** [`AI_CODE_REVIEW.md`](AI_CODE_REVIEW.md) — Read-only architectural and memory-management audit of `_printf`, preserving the exact review prompt, synthesized AI feedback, critical evaluation, and embedded ISO 5807 flowcharts.
+- **Report File:** [`POST.md`](POST.md) — Read-only architectural and memory-management audit of `_printf`, preserving the exact review prompt, synthesized AI feedback, critical evaluation, table images (`assets/table1.png`, `assets/table2.png`), and embedded ISO 5807 flowcharts.
