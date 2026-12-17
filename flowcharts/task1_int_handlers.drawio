@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="task1-ints" name="Task 1 - print_int &amp; print_unsigned_digits">
-        <mxGraphModel dx="1459" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
+        <mxGraphModel dx="1219" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="900" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -31,35 +31,35 @@
                 <mxCell id="pi_note" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFFFFF;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Why -(n + 1) + 1u?&#xa;Negating INT_MIN (-2147483648) directly&#xa;in signed int overflows. Adding 1 first&#xa;keeps it in range before casting to&#xa;unsigned int mag (2147483648u)." vertex="1">
                     <mxGeometry height="100" width="310" x="60" y="645" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie1" edge="1" parent="1" source="pi_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_extract">
+                <mxCell id="ie1" edge="1" parent="1" source="pi_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_extract">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie2" edge="1" parent="1" source="pi_extract" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_dec_neg">
+                <mxCell id="ie2" edge="1" parent="1" source="pi_extract" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_dec_neg">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie3" edge="1" parent="1" source="pi_dec_neg" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_neg_write" value="Yes">
+                <mxCell id="ie3" edge="1" parent="1" source="pi_dec_neg" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_neg_write" value="Yes">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie4" edge="1" parent="1" source="pi_dec_neg" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_pos_mag" value="No">
+                <mxCell id="ie4" edge="1" parent="1" source="pi_dec_neg" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_pos_mag" value="No">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie5" edge="1" parent="1" source="pi_neg_write" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_call_digits">
+                <mxCell id="ie5" edge="1" parent="1" source="pi_neg_write" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_call_digits">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie6" edge="1" parent="1" source="pi_pos_mag" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_call_digits">
+                <mxCell id="ie6" edge="1" parent="1" source="pi_pos_mag" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_call_digits">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie7" edge="1" parent="1" source="pi_call_digits" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_end">
+                <mxCell id="ie7" edge="1" parent="1" source="pi_call_digits" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_end">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ie8" edge="1" parent="1" source="pi_neg_write" style="dashed=1;endArrow=none;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pi_note">
+                <mxCell id="ie8" edge="1" parent="1" source="pi_neg_write" style="dashed=1;endArrow=none;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pi_note">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="45" y="695"/>
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="div_line2" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;">
+                <mxCell id="div_line2" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;shadow=1;">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="530" y="65" as="sourcePoint"/>
                         <mxPoint x="530" y="780" as="targetPoint"/>
@@ -83,16 +83,16 @@
                 <mxCell id="pu_end" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Return count" vertex="1">
                     <mxGeometry height="55" width="160" x="705" y="465" as="geometry"/>
                 </mxCell>
-                <mxCell id="ue1" edge="1" parent="1" source="pu_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_init">
+                <mxCell id="ue1" edge="1" parent="1" source="pu_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_init">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ue2" edge="1" parent="1" source="pu_init" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_dec_rec">
+                <mxCell id="ue2" edge="1" parent="1" source="pu_init" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_dec_rec">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ue3" edge="1" parent="1" source="pu_dec_rec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_rec_call" value="Yes">
+                <mxCell id="ue3" edge="1" parent="1" source="pu_dec_rec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_rec_call" value="Yes">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ue4" edge="1" parent="1" source="pu_rec_call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_digit">
+                <mxCell id="ue4" edge="1" parent="1" source="pu_rec_call" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_digit">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="1012" y="335"/>
@@ -100,10 +100,10 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="ue5" edge="1" parent="1" source="pu_dec_rec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_digit" value="No">
+                <mxCell id="ue5" edge="1" parent="1" source="pu_dec_rec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_digit" value="No">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="ue6" edge="1" parent="1" source="pu_digit" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pu_end">
+                <mxCell id="ue6" edge="1" parent="1" source="pu_digit" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pu_end">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>

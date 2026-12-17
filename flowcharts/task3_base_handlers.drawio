@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="task3-bases" name="Task 3 - %u, %o, %x, %X &amp; print_base_digits">
-        <mxGraphModel dx="1459" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="0">
+        <mxGraphModel dx="1219" dy="804" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -19,16 +19,16 @@
                 <mxCell id="w_call" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Return print_base_digits(num, base, uppercase)" vertex="1">
                     <mxGeometry height="60" width="280" x="85" y="385" as="geometry"/>
                 </mxCell>
-                <mxCell id="we1" edge="1" parent="1" source="w_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="w_extract">
+                <mxCell id="we1" edge="1" parent="1" source="w_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="w_extract">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="we2" edge="1" parent="1" source="w_extract" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="w_map">
+                <mxCell id="we2" edge="1" parent="1" source="w_extract" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="w_map">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="we3" edge="1" parent="1" source="w_map" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="w_call">
+                <mxCell id="we3" edge="1" parent="1" source="w_map" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="w_call">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="div_t3" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=2;sketch=1;curveFitting=1;jiggle=2;">
+                <mxCell id="div_t3" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=3;sketch=1;curveFitting=1;jiggle=2;shadow=1;">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="460" y="65" as="sourcePoint"/>
                         <mxPoint x="460" y="770" as="targetPoint"/>
@@ -55,16 +55,16 @@
                 <mxCell id="pbd3_note" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFFFFF;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Shared helper design (≤ 5 functions per file):&#xa;• print_bases.c holds 5 functions total&#xa;• digits lookup table handles bases 8, 10, and 16&#xa;• uppercase toggles &#39;a&#39;-&#39;f&#39; (%x) vs &#39;A&#39;-&#39;F&#39; (%X)" vertex="1">
                     <mxGeometry height="90" width="310" x="575" y="570" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e1" edge="1" parent="1" source="pbd3_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_init">
+                <mxCell id="b3e1" edge="1" parent="1" source="pbd3_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_init">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e2" edge="1" parent="1" source="pbd3_init" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_dec">
+                <mxCell id="b3e2" edge="1" parent="1" source="pbd3_init" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_dec">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e3" edge="1" parent="1" source="pbd3_dec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_rec" value="Yes">
+                <mxCell id="b3e3" edge="1" parent="1" source="pbd3_dec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_rec" value="Yes">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e4" edge="1" parent="1" source="pbd3_rec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_write">
+                <mxCell id="b3e4" edge="1" parent="1" source="pbd3_rec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_write">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="987" y="350"/>
@@ -72,13 +72,13 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="b3e5" edge="1" parent="1" source="pbd3_dec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_write" value="No">
+                <mxCell id="b3e5" edge="1" parent="1" source="pbd3_dec" style="fontStyle=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_write" value="No">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e6" edge="1" parent="1" source="pbd3_write" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_end">
+                <mxCell id="b3e6" edge="1" parent="1" source="pbd3_write" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_end">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="b3e7" edge="1" parent="1" source="pbd3_end" style="dashed=1;endArrow=none;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_note">
+                <mxCell id="b3e7" edge="1" parent="1" source="pbd3_end" style="dashed=1;endArrow=none;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;strokeWidth=3;shadow=1;" target="pbd3_note">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>

@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="task0-handlers" name="Task 0 - print_char &amp; print_string" viewBox="-141 -495 1516 1520 0.44">
-        <mxGraphModel dx="1376" dy="907" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="1">
+        <mxGraphModel dx="908" dy="599" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="1">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -19,16 +19,16 @@
                 <mxCell id="pc_end" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=default;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;gradientColor=none;" value="Return 1" vertex="1">
                     <mxGeometry height="55" width="160" x="130" y="345" as="geometry"/>
                 </mxCell>
-                <mxCell id="pe1" edge="1" parent="1" source="pc_start" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pc_extract">
+                <mxCell id="pe1" edge="1" parent="1" source="pc_start" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="pc_extract">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="pe2" edge="1" parent="1" source="pc_extract" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pc_write">
+                <mxCell id="pe2" edge="1" parent="1" source="pc_extract" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="pc_write">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="pe3" edge="1" parent="1" source="pc_write" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pc_end">
+                <mxCell id="pe3" edge="1" parent="1" source="pc_write" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="pc_end">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="div_line" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=2;rounded=1;sketch=1;curveFitting=1;jiggle=2;">
+                <mxCell id="div_line" edge="1" parent="1" style="dashed=1;strokeColor=#FF0000;strokeWidth=3;rounded=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;endSize=6;">
                     <mxGeometry relative="1" as="geometry">
                         <mxPoint x="430" y="65" as="sourcePoint"/>
                         <mxPoint x="430" y="780" as="targetPoint"/>
@@ -58,16 +58,16 @@
                 <mxCell id="ps_end" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=default;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;gradientColor=none;" value="Return len" vertex="1">
                     <mxGeometry height="55" width="160" x="630" y="575" as="geometry"/>
                 </mxCell>
-                <mxCell id="se1" edge="1" parent="1" source="ps_start" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_extract">
+                <mxCell id="se1" edge="1" parent="1" source="ps_start" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_extract">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se2" edge="1" parent="1" source="ps_extract" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_dec_null">
+                <mxCell id="se2" edge="1" parent="1" source="ps_extract" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_dec_null">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se3" edge="1" parent="1" source="ps_dec_null" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_set_null" value="Yes">
+                <mxCell id="se3" edge="1" parent="1" source="ps_dec_null" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_set_null" value="Yes">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se4" edge="1" parent="1" source="ps_set_null" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_dec_len">
+                <mxCell id="se4" edge="1" parent="1" source="ps_set_null" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_dec_len">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="935" y="345"/>
@@ -75,13 +75,13 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="se5" edge="1" parent="1" source="ps_dec_null" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_dec_len" value="No">
+                <mxCell id="se5" edge="1" parent="1" source="ps_dec_null" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_dec_len" value="No">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se6" edge="1" parent="1" source="ps_dec_len" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_inc_len" value="Yes">
+                <mxCell id="se6" edge="1" parent="1" source="ps_dec_len" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_inc_len" value="Yes">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se7" edge="1" parent="1" source="ps_inc_len" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_dec_len">
+                <mxCell id="se7" edge="1" parent="1" source="ps_inc_len" style="edgeStyle=orthogonalEdgeStyle;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_dec_len">
                     <mxGeometry relative="1" as="geometry">
                         <Array as="points">
                             <mxPoint x="930" y="455"/>
@@ -89,10 +89,10 @@
                         </Array>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="se8" edge="1" parent="1" source="ps_dec_len" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_write" value="No">
+                <mxCell id="se8" edge="1" parent="1" source="ps_dec_len" style="fontStyle=1;rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_write" value="No">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
-                <mxCell id="se9" edge="1" parent="1" source="ps_write" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="ps_end">
+                <mxCell id="se9" edge="1" parent="1" source="ps_write" style="rounded=1;sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;shadow=1;endSize=6;strokeWidth=3;" target="ps_end">
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
             </root>
