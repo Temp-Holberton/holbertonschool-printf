@@ -1,22 +1,22 @@
 <mxfile host="65bd71144e">
     <diagram id="task3-bases" name="Task 3 - %u, %o, %x, %X &amp; print_base_digits">
-        <mxGraphModel dx="1155" dy="791" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="0">
+        <mxGraphModel dx="1459" dy="962" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="850" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
-                <mxCell id="title_t3" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Task 3 Handlers: print_unsigned / print_octal / print_hex_lower / print_hex_upper &amp; print_base_digits — ISO 5807 Flowchart" vertex="1">
+                <mxCell id="title_t3" parent="1" style="text;html=1;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;fillColor=#FFFFFF;" value="Task 3 Handlers: print_unsigned / print_octal / print_hex_lower / print_hex_upper &amp; print_base_digits — ISO 5807 Flowchart" vertex="1">
                     <mxGeometry height="30" width="1040" x="60" y="15" as="geometry"/>
                 </mxCell>
-                <mxCell id="w_start" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Start Wrapper&#xa;print_unsigned / print_octal /&#xa;print_hex_lower / print_hex_upper" vertex="1">
+                <mxCell id="w_start" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Start Wrapper&#xa;print_unsigned / print_octal /&#xa;print_hex_lower / print_hex_upper" vertex="1">
                     <mxGeometry height="65" width="260" x="95" y="75" as="geometry"/>
                 </mxCell>
-                <mxCell id="w_extract" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="num = va_arg(args, unsigned int)" vertex="1">
+                <mxCell id="w_extract" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="num = va_arg(args, unsigned int)" vertex="1">
                     <mxGeometry height="55" width="240" x="105" y="170" as="geometry"/>
                 </mxCell>
-                <mxCell id="w_map" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;spacingLeft=12;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Set (base, uppercase) by specifier:&#xa;• &#39;u&#39; → base = 10, uppercase = 0&#xa;• &#39;o&#39; → base = 8, uppercase = 0&#xa;• &#39;x&#39; → base = 16, uppercase = 0&#xa;• &#39;X&#39; → base = 16, uppercase = 1" vertex="1">
+                <mxCell id="w_map" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;align=left;spacingLeft=12;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Set (base, uppercase) by specifier:&#xa;• &#39;u&#39; → base = 10, uppercase = 0&#xa;• &#39;o&#39; → base = 8, uppercase = 0&#xa;• &#39;x&#39; → base = 16, uppercase = 0&#xa;• &#39;X&#39; → base = 16, uppercase = 1" vertex="1">
                     <mxGeometry height="95" width="260" x="95" y="255" as="geometry"/>
                 </mxCell>
-                <mxCell id="w_call" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Return print_base_digits(num, base, uppercase)" vertex="1">
+                <mxCell id="w_call" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Return print_base_digits(num, base, uppercase)" vertex="1">
                     <mxGeometry height="60" width="280" x="85" y="385" as="geometry"/>
                 </mxCell>
                 <mxCell id="we1" edge="1" parent="1" source="w_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="w_extract">
@@ -34,25 +34,25 @@
                         <mxPoint x="460" y="770" as="targetPoint"/>
                     </mxGeometry>
                 </mxCell>
-                <mxCell id="pbd3_start" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Start&#xa;print_base_digits(num, base, uppercase)" vertex="1">
+                <mxCell id="pbd3_start" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Start&#xa;print_base_digits(num, base, uppercase)" vertex="1">
                     <mxGeometry height="55" width="260" x="595" y="75" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_init" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="count = 0&#xa;digits = uppercase ? &quot;0123456789ABCDEF&quot; : &quot;0123456789abcdef&quot;" vertex="1">
+                <mxCell id="pbd3_init" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="count = 0&#xa;digits = uppercase ? &quot;0123456789ABCDEF&quot; : &quot;0123456789abcdef&quot;" vertex="1">
                     <mxGeometry height="60" width="360" x="545" y="160" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_dec" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="num / base &gt; 0?" vertex="1">
+                <mxCell id="pbd3_dec" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#d6b656;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="num / base &gt; 0?" vertex="1">
                     <mxGeometry height="80" width="170" x="640" y="250" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_rec" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="count += print_base_digits(num / base, base, uppercase)" vertex="1">
+                <mxCell id="pbd3_rec" parent="1" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#6c8ebf;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="count += print_base_digits(num / base, base, uppercase)" vertex="1">
                     <mxGeometry height="60" width="265" x="855" y="260" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_write" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#e1d5e7;strokeColor=#9673a6;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="ch = digits[num % base]&#xa;write(1, &amp;ch, 1)&#xa;count += 1" vertex="1">
+                <mxCell id="pbd3_write" parent="1" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;strokeWidth=2;fillColor=#FFFFFF;strokeColor=#9673a6;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="ch = digits[num % base]&#xa;write(1, &amp;ch, 1)&#xa;count += 1" vertex="1">
                     <mxGeometry height="70" width="230" x="610" y="370" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_end" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Return count" vertex="1">
+                <mxCell id="pbd3_end" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#FFFFFF;strokeColor=#82b366;fontStyle=1;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Return count" vertex="1">
                     <mxGeometry height="55" width="160" x="645" y="480" as="geometry"/>
                 </mxCell>
-                <mxCell id="pbd3_note" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;" value="Shared helper design (≤ 5 functions per file):&#xa;• print_bases.c holds 5 functions total&#xa;• digits lookup table handles bases 8, 10, and 16&#xa;• uppercase toggles &#39;a&#39;-&#39;f&#39; (%x) vs &#39;A&#39;-&#39;F&#39; (%X)" vertex="1">
+                <mxCell id="pbd3_note" parent="1" style="shape=note;whiteSpace=wrap;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFFFFF;strokeColor=#666666;align=left;spacingLeft=10;fontSize=12;rounded=1;roundedPerimeter=1;sketch=1;curveFitting=1;jiggle=2;shadow=1;" value="Shared helper design (≤ 5 functions per file):&#xa;• print_bases.c holds 5 functions total&#xa;• digits lookup table handles bases 8, 10, and 16&#xa;• uppercase toggles &#39;a&#39;-&#39;f&#39; (%x) vs &#39;A&#39;-&#39;F&#39; (%X)" vertex="1">
                     <mxGeometry height="90" width="310" x="575" y="570" as="geometry"/>
                 </mxCell>
                 <mxCell id="b3e1" edge="1" parent="1" source="pbd3_start" style="sketch=1;curveFitting=1;jiggle=2;strokeColor=#FF0000;" target="pbd3_init">
